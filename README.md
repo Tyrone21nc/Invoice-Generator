@@ -8,8 +8,6 @@ Created entirely using Python.
 Has a separate frontend and backend structure which run independently from each other
 
 ## Live Demo
-
-
 https://github.com/user-attachments/assets/1708b20e-5d87-406b-9924-a55f7d4b0800
 
 
