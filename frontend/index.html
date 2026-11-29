@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice Generator</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Invoice Generator</h1>
+    <p class="subtitle">Generate Excel invoices from client &amp; timesheet data</p>
+
+    <form id="invoice-form" class="card">
+      <div class="field">
+        <label for="client-select">Client</label>
+        <select id="client-select" required>
+          <option value="">Loading clients...</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="billing-month">Billing Month</label>
+        <input type="month" id="billing-month" value="2026-11" required />
+      </div>
+
+      <button type="submit" id="generate-btn">Generate Excel Invoice</button>
+    </form>
+
+    <div id="status-box" class="status hidden"></div>
+
+    <section class="card">
+      <h2>Invoice History</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Invoice #</th>
+            <th>Client</th>
+            <th>Month</th>
+            <th>Total</th>
+            <th>File</th>
+          </tr>
+        </thead>
+        <tbody id="history-body">
+          <tr><td colspan="5">No invoices generated yet.</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
