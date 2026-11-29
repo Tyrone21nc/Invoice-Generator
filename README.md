@@ -1,1 +1,13 @@
-This is the main README file for the entire project. I will include some project descriptions here. You can find a README for the backend specifically once you navigate to the backend folder and same for the frontend folder.
+# Invoice Generator Application
+An application that generates an Invoice in Excel/Google Sheets based on a timesheet and employer data.
+
+## Tech Stack breakdown
+Created entirely using Python.
+
+## Application Organization
+- Has a separate frontend and backend structure which run independently from each other
+
+## Live Demo
+
+
+
