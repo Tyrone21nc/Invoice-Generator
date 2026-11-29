@@ -1,0 +1,29 @@
+{
+  "CL-001": {
+    "company_name": "Acme Cloud Solutions",
+    "contact_name": "Sarah Jenkins",
+    "email": "ap@acmecloud.io",
+    "address": "450 Market St, Suite 300, San Francisco, CA 94105",
+    "hourly_rate": 85.00,
+    "tax_rate": 0.0725,
+    "payment_terms": "Net 15"
+  },
+  "CL-002": {
+    "company_name": "BrightPath Logistics",
+    "contact_name": "Marcus Vance",
+    "email": "billing@brightpath.com",
+    "address": "1200 Harbor Blvd, Baltimore, MD 21202",
+    "hourly_rate": 75.00,
+    "tax_rate": 0.06,
+    "payment_terms": "Net 30"
+  },
+  "CL-003": {
+    "company_name": "Future Electronics",
+    "contact_name": "Emily Jones",
+    "email": "billing@felectronics.com",
+    "address": "3212 MLK ave, Annopolis, MD 21401",
+    "hourly_rate": 55.00,
+    "tax_rate": 0.06,
+    "payment_terms": "Net 30" 
+  }
+}
