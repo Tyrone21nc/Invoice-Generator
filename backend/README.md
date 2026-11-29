@@ -46,3 +46,14 @@ You need to be running <code>Python 3.10</code> or newer versions and Pip, which
 ### Running backend
 Still in your backend folder, run this command to run the backend <code>uvicorn src.api:app --reload</code>
 Local url where backend server receives requests: <code>http://127.0.0.1:8000</code>
+
+### Running CLI version of the backend
+Run these commands on your terminal and watch how your invoice_history.csv and your invoices/ changes with these new added invoices.
+python -m src.cli --client CL-001 --month 2026-11 <br>
+python -m src.cli --client CL-002 --month 2026-10 <br>
+Note:<br>
+- CL-00X where this is the added client in the clients.json file
+- 2026-XX where this is an available timesheet year and month for that specific client on timesheet.csv
+- More details on how to run the CLI commands can be found in cli.py file
+
+
