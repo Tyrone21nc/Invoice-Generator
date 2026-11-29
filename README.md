@@ -5,7 +5,7 @@ An application that generates an Invoice in Excel/Google Sheets based on a times
 Created entirely using Python.
 
 ## Application Organization
-- Has a separate frontend and backend structure which run independently from each other
+Has a separate frontend and backend structure which run independently from each other
 
 ## Live Demo
 
