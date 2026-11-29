@@ -1,0 +1,1 @@
+This is the main README file for the entire project. I will include some project descriptions here. You can find a README for the backend specifically once you navigate to the backend folder and same for the frontend folder.
