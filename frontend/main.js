@@ -1,4 +1,4 @@
-import { fetchClients, fetchHistory, generateInvoice, getDownloadUrl } from "./client.js";
+import { fetchClients, fetchHistory, fetchTimesheets, generateInvoice, getDownloadUrl } from "./client.js";
 
 const form = document.getElementById("invoice-form");
 const clientSelect = document.getElementById("client-select");
@@ -6,6 +6,8 @@ const monthInput = document.getElementById("billing-month");
 const generateBtn = document.getElementById("generate-btn");
 const statusBox = document.getElementById("status-box");
 const historyBody = document.getElementById("history-body");
+const timesheetsHead = document.getElementById("timesheets-head");
+const timesheetsBody = document.getElementById("timesheets-body");
 
 function showStatus(message, isError = false) {
   statusBox.innerHTML = message;
@@ -37,7 +39,7 @@ async function loadHistoryTable() {
   try {
     const rows = await fetchHistory();
     if (!rows.length) {
-      historyBody.innerHTML = `<tr><td colspan="5">No invoices generated yet.</td></tr>`;
+      historyBody.innerHTML = `<tr><td colspan="5" class="empty-state">No invoices generated yet.</td></tr>`;
       return;
     }
 
@@ -59,6 +61,50 @@ async function loadHistoryTable() {
       .join("");
   } catch (err) {
     console.error(err);
+  }
+}
+
+async function loadTimesheetsTable() {
+  try {
+    const data = await fetchTimesheets();
+
+    if (!Array.isArray(data) || !data.length) {
+      timesheetsBody.innerHTML = `<tr><td colspan="5" class="empty-state">No timesheets found.</td></tr>`;
+      return;
+    }
+
+    // Handle 2D array from csv.reader vs array of objects from csv.DictReader
+    const isArrayOfArrays = Array.isArray(data[0]);
+    const headers = isArrayOfArrays ? data[0] : Object.keys(data[0]);
+    const rows = isArrayOfArrays ? data.slice(1) : data;
+
+    if (!rows.length) {
+      timesheetsBody.innerHTML = `<tr><td colspan="${headers.length}" class="empty-state">No timesheets found.</td></tr>`;
+      return;
+    }
+
+    // Format headers nicely (e.g., "client_id" -> "Client Id")
+    timesheetsHead.innerHTML = `
+      <tr>
+        ${headers.map((h) => `<th>${String(h).replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())}</th>`).join("")}
+      </tr>
+    `;
+
+    timesheetsBody.innerHTML = rows
+      .map((row) => {
+        const cells = isArrayOfArrays ? row : headers.map((h) => row[h] ?? "");
+        return `
+          <tr>
+            ${cells
+              .map((val, idx) => (idx === 0 ? `<td><strong>${val}</strong></td>` : `<td>${val}</td>`))
+              .join("")}
+          </tr>
+        `;
+      })
+      .join("");
+  } catch (err) {
+    console.error(err);
+    timesheetsBody.innerHTML = `<tr><td colspan="5" class="empty-state">Error loading timesheets.</td></tr>`;
   }
 }
 
@@ -93,3 +139,4 @@ form.addEventListener("submit", async (e) => {
 // Initialize page
 loadClientsDropdown();
 loadHistoryTable();
+loadTimesheetsTable();

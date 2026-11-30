@@ -25,6 +25,9 @@ class GenerateRequest(BaseModel):
     client_id: str
     billing_month: str  # e.g., "2026-11"
 
+@app.get("/")
+def baseFile():
+    return FileResponse(path="../frontend/index.html", media_type="text/html")
 
 @app.get("/clients")
 def list_clients():
@@ -94,3 +97,12 @@ def download_invoice(filename: str):
         filename=file_path.name,
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     )
+
+@app.get("/timesheet")
+def list_timesheets():
+    """Return all timesheet files from the ./data/timesheet.csv folder."""
+    path = Path("./data/timesheet.csv")
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="timesheets file not found")
+    with path.open("r", encoding="utf-8", newline="") as f:
+        return list(csv.reader(f))

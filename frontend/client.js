@@ -12,6 +12,12 @@ export async function fetchHistory() {
   return res.json();
 }
 
+export async function fetchTimesheets() {
+  const res = await fetch(`${API_BASE}/timesheet`);
+  if (!res.ok) throw new Error("Failed to load timesheets");
+  return res.json();
+}
+
 export async function generateInvoice(clientId, billingMonth) {
   const res = await fetch(`${API_BASE}/generate`, {
     method: "POST",
